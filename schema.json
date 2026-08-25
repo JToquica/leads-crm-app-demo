@@ -1,0 +1,56 @@
+{
+  "$defs": {
+    "Finding": {
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "line": {
+          "title": "Line",
+          "type": "integer"
+        },
+        "severity": {
+          "title": "Severity",
+          "type": "string"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "proposed_fix": {
+          "default": "",
+          "title": "Proposed Fix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "line",
+        "severity",
+        "category",
+        "description"
+      ],
+      "title": "Finding",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "findings"
+  ],
+  "title": "ReviewResult",
+  "type": "object"
+}
